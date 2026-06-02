@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light mode is the primary design system for EZDoubleU. */
+:root {
+  color-scheme: light;
+  --wc-blue: #0057b8;
+  --wc-blue-dark: #003e7e;
+  --wc-blue-soft: #eaf3ff;
+  --wc-green: #009b5a;
+  --wc-green-soft: #e8f8f0;
+  --wc-red: #e11d2e;
+  --wc-red-soft: #fdecee;
+  --wc-white: #ffffff;
+  --wc-cream: #f7fafc;
+  --wc-navy: #0b1f3a;
+  --wc-muted: #64748b;
+  --wc-border: #d8e2ee;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(0, 87, 184, 0.08), transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(225, 29, 46, 0.04), transparent 26%),
+    radial-gradient(circle at 50% 100%, rgba(0, 155, 90, 0.05), transparent 30%),
+    var(--wc-cream);
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.78), rgba(247, 250, 252, 0.96)),
+    radial-gradient(circle at top, rgba(0, 87, 184, 0.04), transparent 26%);
+  color: var(--wc-navy);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+.font-anton {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", "Avenir Next Condensed", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+* {
+  border-color: var(--wc-border);
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border bg-white shadow-sm;
+    border-color: var(--wc-border);
+    box-shadow:
+      0 1px 2px rgba(11, 31, 58, 0.03),
+      0 14px 40px rgba(11, 31, 58, 0.06);
+  }
+
+  .eyebrow {
+    @apply text-[0.65rem] font-semibold uppercase tracking-[0.32em];
+    color: color-mix(in srgb, var(--wc-blue) 78%, white);
+  }
+}
